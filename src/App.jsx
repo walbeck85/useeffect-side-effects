@@ -4,12 +4,22 @@ import './App.css'
 function App() {
   // State to store the user's name, defaulting to 'Guest'
   const [userName, setUserName] = useState('Guest');
+  const [userData, setUserData] = useState(null);
 
   // useEffect to update the document title whenever the userName changes
   // This personalizes the browser tab to greet the user by name
   useEffect(() => {
     document.title = `Welcome, ${userName}`;
   }, [userName]);
+
+  // useEffect to fetch user data once when the component mounts
+  // This demonstrates how to perform side effects like API calls in React
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users/1")
+      .then((response) => response.json())
+      .then((data) => setUserData(data))
+      .catch((error) => console.error("Error fetching user data:", error));
+  }, []);
 
   return (
     <div style={{ margin: '2rem' }}>
@@ -20,6 +30,13 @@ function App() {
         onChange={(e) => setUserName(e.target.value)}
         placeholder="Enter your name"
       />
+      {userData && (
+        <div style={{ marginTop: '1rem' }}>
+          <h2>User Info</h2>
+          <p>Name: {userData.name}</p>
+          <p>Email: {userData.email}</p>
+        </div>
+      )}
     </div>
   );
 }
