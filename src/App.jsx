@@ -20,7 +20,23 @@ function App() {
       .then((data) => setUserData(data))
       .catch((error) => console.error("Error fetching user data:", error));
   }, []);
+  
+  // useEffect to handle window click events
+  // This side effect logs a message whenever the user clicks anywhere in the window
+  // The cleanup function removes the listener to prevent memory leaks when the component unmounts
+  useEffect(() => {
+    const handleWindowClick = () => {
+      console.log("Window was clicked!");
+    };
 
+    // Attach event listener
+    window.addEventListener("click", handleWindowClick);
+
+    // Cleanup function: remove the event listener on unmount
+    return () => {
+      window.removeEventListener("click", handleWindowClick);
+    };
+  }, []);
   return (
     <div style={{ margin: '2rem' }}>
       <h1>Hello, {userName}!</h1>
